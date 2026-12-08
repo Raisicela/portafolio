@@ -1,5 +1,6 @@
 import ProjectCard, { ProjectCardProps } from "../Components/ProjectCard";
 import ASSETS from "../assets";
+import { useLanguage } from "../LanguageContext";
 
 const PROJECT_ITEMS: ProjectCardProps[] = [
   {
@@ -23,10 +24,12 @@ const PROJECT_ITEMS: ProjectCardProps[] = [
 ];
 
 const Project = () => {
+  const { copy } = useLanguage();
+
   return (
     <section id="projects">
       <h2 className="text-white font-poppins uppercase text-2xl font-semibold text-left mt-16 tracking-tight">
-        Projects
+        {copy.projects.title}
       </h2>
       <ul>
         {PROJECT_ITEMS.map((project, i) => {
@@ -34,7 +37,7 @@ const Project = () => {
             <li key={i}>
               <ProjectCard
                 projects={project.projects}
-                description={project.description}
+                description={copy.projects.descriptions[i]}
                 tags={project.tags}
                 image={project.image}
                 isVideo={project.isVideo}

@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
+import { useLanguage } from "../LanguageContext";
 
 const Navbar = () => {
   const [activeSection, setActiveSection] = useState("about");
+  const { copy } = useLanguage();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -32,7 +34,9 @@ const Navbar = () => {
     <div className="sm:hidden">
       {activeSection !== "main" && (
         <nav className="bg-[#030718d0] flex w-[100%] fixed pl-6 -mx-6 top-0 font-poppins text-lg font-bold uppercase py-5 text-slate-200 lg:sr-only tracking-tight ">
-          <h1>{activeSection}</h1>
+          <h1>
+            {copy.nav[activeSection as keyof typeof copy.nav].toUpperCase()}
+          </h1>
         </nav>
       )}
     </div>

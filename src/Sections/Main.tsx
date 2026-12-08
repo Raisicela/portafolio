@@ -6,6 +6,7 @@ import ASSETS from "../assets";
 import NavbarWeb from "../Components/NavbarWeb";
 import Footer from "./Footer";
 import { Avatar } from "../Components/Avatar";
+import { useLanguage } from "../LanguageContext";
 
 const MEDIA_ITEMS: MediaItem[] = [
   {
@@ -26,6 +27,8 @@ const MEDIA_ITEMS: MediaItem[] = [
 ];
 
 const Main = () => {
+  const { copy } = useLanguage();
+
   return (
     <section id="main">
       <div className="flex justify-center">
@@ -34,9 +37,9 @@ const Main = () => {
       </div>
       <Presentation
         image={ASSETS.LOGO}
-        title="Hey, I'm Raisa Guayasamin"
-        subtitle="FrontEnd Developer"
-        description="Hi, I'm a frontend developer who loves creating beautiful and user-friendly web interfaces with HTML, CSS, React, Tailwind and JavaScript."
+        title={copy.main.title}
+        subtitle={copy.main.subtitle}
+        description={copy.main.description}
       />
       <NavbarWeb />
       <Media items={MEDIA_ITEMS} />

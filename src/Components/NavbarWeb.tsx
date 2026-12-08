@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
+import { useLanguage } from "../LanguageContext";
 
 const NavbarWeb = () => {
   const [activeSection, setActiveSection] = useState("about");
+  const { copy } = useLanguage();
 
   const handleScroll = () => {
     const scrolledY = window.scrollY;
@@ -67,7 +69,7 @@ const NavbarWeb = () => {
               }
               id="title-about"
             >
-              ABOUT
+              {copy.nav.about.toUpperCase()}
             </span>
           </a>
         </li>
@@ -93,7 +95,7 @@ const NavbarWeb = () => {
                   : "text-[#de7c31] text-sm"
               }
             >
-              EXPERIENCE
+              {copy.nav.experience.toUpperCase()}
             </span>
           </a>
         </li>
@@ -119,7 +121,7 @@ const NavbarWeb = () => {
                   : "text-[#de7c31] text-sm"
               }
             >
-              PROJECTS
+              {copy.nav.projects.toUpperCase()}
             </span>
           </a>
         </li>
@@ -145,7 +147,7 @@ const NavbarWeb = () => {
                   : "text-[#de7c31] text-sm"
               }
             >
-              CONTACT
+              {copy.nav.contact.toUpperCase()}
             </span>
           </a>
         </li>

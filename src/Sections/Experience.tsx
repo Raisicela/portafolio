@@ -2,6 +2,7 @@ import ExperienceCard, {
   ExperienceCardProps,
 } from "../Components/ExperienceCard";
 import ASSETS from "../assets";
+import { useLanguage } from "../LanguageContext";
 
 const EXPERIENCE_ITEMS: ExperienceCardProps[] = [
   {
@@ -56,22 +57,26 @@ const EXPERIENCE_ITEMS: ExperienceCardProps[] = [
 ];
 
 const Experience = () => {
+  const { copy } = useLanguage();
+
   return (
     <section id="experience">
       <h2 className="text-white font-poppins uppercase text-2xl font-semibold text-left mt-16 tracking-tight">
-        Experience
+        {copy.experience.title}
       </h2>
       <ul>
         {EXPERIENCE_ITEMS.map((experience, i) => {
+          const translatedExperience = copy.experience.items[i];
+
           return (
             <li key={i}>
               <ExperienceCard
                 dates={experience.dates}
                 job={experience.job}
-                position={experience.position}
+                position={translatedExperience.position}
                 image={experience.image}
                 isVideo={experience.isVideo}
-                description={experience.description}
+                description={translatedExperience.description}
                 tags={experience.tags}
                 url={experience.url}
               />

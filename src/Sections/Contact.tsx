@@ -1,7 +1,9 @@
 import React from "react";
 import { useState } from "react";
+import { useLanguage } from "../LanguageContext";
 
 const About = () => {
+  const { copy } = useLanguage();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -23,7 +25,7 @@ const About = () => {
   return (
     <section id="contact" className="flex flex-col justify-center pt-0">
       <h2 className="text-white uppercase font-poppins text-2xl font-semibold text-left mt-16 tracking-tight">
-        Contact
+        {copy.contact.title}
       </h2>
       <article className="flex flex-col w-full text-left mt-6 px-8  rounded-3xl pb-5 bg-[#1E293B]">
         {/* <p className="text-slate-400 font-poppins text-md text-left mt-4">
@@ -33,7 +35,7 @@ const About = () => {
           onSubmit={handleSubmit}
           className="flex flex-col text-black font-poppins text-md text-left mt-4"
         >
-          <label className="text-white">Your name:</label>
+          <label className="text-white">{copy.contact.name}</label>
           <input
             type="text"
             name="name"
@@ -42,7 +44,7 @@ const About = () => {
             required
             className="p-1 my-4 w-full"
           />
-          <label className="text-white">Your email:</label>
+          <label className="text-white">{copy.contact.email}</label>
           <input
             type="email"
             name="email"
@@ -51,7 +53,7 @@ const About = () => {
             required
             className="p-1 my-4 w-full"
           />
-          <label className="text-white">Your message:</label>
+          <label className="text-white">{copy.contact.message}</label>
           <input
             type=""
             name="message"
@@ -65,7 +67,7 @@ const About = () => {
               type="submit"
               className="bg-slate-700 p-2 px-6 rounded-xl text-white"
             >
-              Submit
+              {copy.contact.submit}
             </button>
           </div>
         </form>
